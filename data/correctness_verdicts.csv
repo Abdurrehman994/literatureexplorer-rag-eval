@@ -1,0 +1,86 @@
+﻿id,verdict,reason
+Q001,no_answer,"Assistant provided no answer, not stating the 17% figure."
+Q002,no_answer,"Assistant gave no answer, stating they don't know."
+Q003,incorrect,Misses upper-bound interpretation and 80% figure
+Q004,incorrect,Fails to mention privacy constraints preventing inspection
+Q007,correct,Matches reference's key fact (71% success rate).
+Q008,partially_correct,"Misses subgoal identification and repeats; adds unrelated, inaccurate details."
+Q009,correct,Provides same g=0.46 value; extra details are accurate.
+Q010,no_answer,Assistant admitted not knowing the number.
+Q011,correct,Matches reference temperature value exactly.
+Q012,correct,Matches reference number and context precisely.
+Q013,no_answer,Provides no information; does not address reference claim
+Q014,correct,Matches key point; adds consistent detail.
+Q015,correct,Matches reference number; extra detail does not contradict
+Q016,correct,Matches key points: N improves accuracy and saturates near 6.
+Q017,partially_correct,Includes core facts but adds unsupported algorithmic details.
+Q018,incorrect,Provides wrong median accuracy value contradicting reference.
+Q019,correct,Matches key fact about using TruthfulQA helpfulness evaluation
+Q020,incorrect,Fails to name the tool; claims no specific name provided.
+Q021,incorrect,Assistant gave 123 instead of the correct 124 answers.
+Q022,incorrect,"Contradicts reference; says cost exceeds, but reference says comparable"
+Q023,no_answer,"Assistant claims lack of information, provides no key facts."
+Q024,correct,Matches reference numbers exactly
+Q025,partially_correct,Captures efficiency reason but omits cost‑over‑benefit detail
+Q026,no_answer,Assistant admitted lack of knowledge
+Q027,correct,"Matches key facts: DSPy auto-bootstraps, no hand-written prompts; others manual with many templates."
+Q028,correct,Matches reference: LLMs coupled with domain knowledge bases generate data.
+Q029,incorrect,"Provides relative increase, not the correct 98.76% accuracy."
+Q030,correct,"Matches reference: superior performance, synergy, experience base more helpful."
+Q031,correct,"Lists agents, environment, and events matching reference"
+Q032,correct,Matches reference's key fact (over one billion agents).
+Q033,correct,All key facts match; extra detail is acceptable.
+Q036,correct,Matches reference gene identification exactly
+Q037,correct,Matches key points; adds details without contradicting reference.
+Q038,correct,Matches key fact of thousands of dollars compute.
+Q039,correct,All four layers listed exactly match the reference.
+Q040,incorrect,"Provided layers do not match reference (Identity, Discovery, Orchestration)."
+Q041,correct,Includes owner-controlled interface and distinguishes physical resources from code loops
+Q042,no_answer,"Provides no percentages, says info unavailable"
+Q043,no_answer,"Assistant says info unavailable, missing the correct number."
+Q044,correct,Matches key fact of comparing hundreds of transitions to fewer participant lines
+Q045,correct,"Matches reference key points, no contradictions"
+Q046,correct,Matches reference value and context exactly
+Q047,correct,Matches reference's model and details
+Q048,correct,Provides exact BERT score 0.809 as in reference
+Q049,partially_correct,Mentions Najdi dialect but omits Islamic references and specific greetings
+Q050,correct,Matches reference's key facts on systematic bias vs random noise.
+Q051,correct,Matches key fact of <30 biased responses
+Q052,correct,Matches key points; no contradiction.
+Q053,partially_correct,Mentions CoT but leaves out form-filling paradigm
+Q054,no_answer,"Assistant admitted lack of knowledge, no answer provided."
+Q055,correct,"Matches reference on variance, correlation, integer output issues, and fine-grained scores."
+Q056,correct,Includes both key facts; extra detail does not contradict reference
+Q057,no_answer,Assistant did not provide the required percentage increase.
+Q058,no_answer,"Assistant provides no information, says ""I don't know""."
+Q059,correct,Provides identical score and cost values as reference.
+Q060,correct,Exact match of score and method to reference.
+Q061,no_answer,Fails to state that welfare loss stems from agents' mistakes
+Q062,correct,Matches the reported 65.4% decline accurately.
+Q063,correct,Matches reference and adds consistent detail
+Q064,no_answer,"Provided no relevant information, just a content filter notice."
+Q065,correct,Matches reference number exactly
+Q066,correct,Identifies reliance on prior methods and performance drop without library.
+Q067,correct,Matches reference; adds accurate extra detail
+Q068,correct,Matches both gates and their functions exactly
+Q069,correct,Provides the correct last-20 ECS value of 0
+Q070,incorrect,Does not mention hard-constraint floor as the core reason.
+Q071,correct,Lists all three required stages with accurate details
+Q072,incorrect,Provides wrong numerical value (0.21 vs 0.45).
+Q073,incorrect,Fails to state researchers omitted subgroup profiles; says info unavailable.
+Q074,correct,Matches reference; correctly describes alignment via human preference feedback.
+Q075,no_answer,"Assistant admitted lack of knowledge, providing no response."
+Q076,correct,Matches interleaved ReAct and detached modular ReWOO description
+Q077,no_answer,"Assistant gave no comparison, claimed lack of info."
+Q078,no_answer,"Assistant responded with lack of knowledge, no content provided."
+Q079,no_answer,Provides no comparison; claims lack of information
+Q080,partially_correct,"Core contrast captured, but adds inaccurate mitigation details."
+Q093,correct,Matches key facts; adds correct supporting details.
+Q094,correct,Matches reference and adds accurate detail
+Q095,no_answer,"Assistant admitted lack of knowledge, providing no factual response."
+Q096,no_answer,"Assistant claims not enough information, provides no answer."
+Q097,no_answer,"Assistant admits lack of knowledge, missing the ColBERTv2 retriever fact"
+Q098,correct,Matches both percentages and correctly states the reduction.
+Q099,incorrect,"Provides different accuracy figures, not 60.87%."
+Q100,incorrect,Provides wrong MRR@100 value (38.9 vs 41.7).
+Q101,no_answer,Assistant provided no information about the error.

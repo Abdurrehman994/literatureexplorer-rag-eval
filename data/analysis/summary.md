@@ -45,6 +45,50 @@ Note: Ragas faithfulness scores abstentions arbitrarily, depending on their word
 | Single-hop    |          0.776 |              0.77  |               0.571 |            0.74  |                 0.341 |  50 |
 
 
+## Correctness check: simple GPT-OSS verdict vs Ragas factual_correctness
+
+| group         |   correct |   incorrect |   no_answer |   partially_correct |   All |
+|:--------------|----------:|------------:|------------:|--------------------:|------:|
+| Conceptual    |         6 |           1 |           0 |                   2 |     9 |
+| Cross-paper   |         1 |           0 |           3 |                   1 |     5 |
+| False premise |         0 |           2 |           2 |                   0 |     4 |
+| Multi-hop     |         5 |           2 |           0 |                   1 |     8 |
+| Robustness    |         3 |           2 |           4 |                   0 |     9 |
+| Single-hop    |        30 |           6 |          12 |                   2 |    50 |
+| All           |        45 |          13 |          21 |                   6 |    85 |
+
+| verdict           |   mean |   count |
+|:------------------|-------:|--------:|
+| correct           |  0.47  |      45 |
+| incorrect         |  0     |      11 |
+| partially_correct |  0.363 |       6 |
+
+- responded answers with factual_correctness = 0 that the verdict judge rates correct: 14/27
+- incorrect responded answers: 11/62; of these with faithfulness >= 0.8: 5
+  - Q003 (multi_hop, F=0.67): Misses upper-bound interpretation and 80% figure
+  - Q018 (numeric, F=1.00): Provides wrong median accuracy value contradicting reference.
+  - Q020 (factual, F=1.00): Fails to name the tool; claims no specific name provided.
+  - Q021 (numeric, F=0.00): Assistant gave 123 instead of the correct 124 answers.
+  - Q022 (false_premise, F=0.40): Contradicts reference; says cost exceeds, but reference says comparable
+  - Q029 (numeric, F=1.00): Provides relative increase, not the correct 98.76% accuracy.
+  - Q040 (numeric, F=1.00): Provided layers do not match reference (Identity, Discovery, Orchestration).
+  - Q070 (conceptual, F=0.25): Does not mention hard-constraint floor as the core reason.
+  - Q072 (numeric, F=0.00): Provides wrong numerical value (0.21 vs 0.45).
+  - Q099 (robust_keywords, F=0.82): Provides different accuracy figures, not 60.87%.
+  - Q100 (robust_keywords, F=0.00): Provides wrong MRR@100 value (38.9 vs 41.7).
+
+
+## Judge agreement GPT-OSS vs Gemma (n=85 questions scored by both)
+
+|                     |   mean_gpt_oss |   mean_gemma |   spearman |   mean_abs_diff |   n |
+|:--------------------|---------------:|-------------:|-----------:|----------------:|----:|
+| faithfulness        |          0.742 |        0.863 |      0.594 |           0.146 |  85 |
+| answer_relevancy    |          0.727 |        0.671 |      0.818 |           0.076 |  85 |
+| context_precision   |          0.577 |        0.578 |      0.893 |           0.056 |  85 |
+| context_recall      |          0.708 |        0.714 |      0.95  |           0.029 |  85 |
+| factual_correctness |          0.298 |        0.406 |      0.813 |           0.141 |  85 |
+
+
 ## Answer behaviour (GPT-OSS classification)
 
 | expected_behaviour   |   abstained |   answered |   blocked |   partial |   All |

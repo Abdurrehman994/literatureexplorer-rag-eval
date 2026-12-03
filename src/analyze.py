@@ -119,6 +119,26 @@ def analyse_ragas(df: pd.DataFrame) -> pd.DataFrame | None:
     return ans
 
 
+def analyse_correctness(ans: pd.DataFrame | None) -> None:
+    path = DATA_DIR / "correctness_verdicts.csv"
+    if ans is None or not path.exists():
+        return
+    d = ans.merge(pd.read_csv(path)[["id", "verdict", "reason"]], on="id")
+    section("Correctness check: simple GPT-OSS verdict vs Ragas factual_correctness")
+    table(pd.crosstab(d["group"], d["verdict"], margins=True), "correctness_by_group")
+    resp = d[d["responded"]]
+    table(resp.groupby("verdict")["factual_correctness"].agg(["mean", "count"]), "factual_correctness_by_verdict")
+    zero = resp[resp["factual_correctness"] == 0]
+    lines.append(f"- responded answers with factual_correctness = 0 that the verdict judge rates correct: "
+                 f"{(zero['verdict'] == 'correct').sum()}/{len(zero)}")
+    wrong = resp[resp["verdict"] == "incorrect"]
+    lines.append(f"- incorrect responded answers: {len(wrong)}/{len(resp)}; of these with faithfulness >= 0.8: "
+                 f"{(wrong['faithfulness'] >= 0.8).sum()}")
+    for _, r in wrong.iterrows():
+        lines.append(f"  - {r['id']} ({r['type']}, F={r['faithfulness']:.2f}): {r['reason']}")
+    lines.append("")
+
+
 def analyse_judges(ans: pd.DataFrame | None) -> None:
     large, small = ragas_scores("large"), ragas_scores("small")
     if large is None or small is None:
@@ -328,6 +348,7 @@ def main() -> None:
     df = load()
     df.drop(columns=["contexts"]).to_csv(OUT / "per_question.csv", index=False, encoding="utf-8-sig")
     ans = analyse_ragas(df)
+    analyse_correctness(ans)
     analyse_judges(ans)
     analyse_behaviour(df)
     analyse_retrieval(df, ans)

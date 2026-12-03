@@ -1,0 +1,4 @@
+verdict,mean,count
+correct,0.4695555555555556,45
+incorrect,0.0,11
+partially_correct,0.36333333333333334,6

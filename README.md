@@ -1,4 +1,4 @@
-# LiteratureExplorer – RAG evaluation (Assignment 2)
+# LiteratureExplorer - RAG evaluation (Assignment 2)
 
 Black-box evaluation of the LiteratureExplorer RAG endpoint (Titan Text Embeddings v2 + Amazon Nova
 Lite) for XYZ Inc.:
@@ -53,20 +53,21 @@ python src/analyze.py
 | Step | Command | What it does | Endpoint requests | Needs VPN |
 | --- | --- | --- | --- | --- |
 | 0 | `python src/check_lehmus.py` | Checks that the judge and embedding models are reachable | 0 | yes |
-| 1 | `python src/probe.py` | First look at both endpoint routes | 4 | – |
-| 2 | `python src/select_documents.py [--n 30] [--seed 42]` | Stratified sample of 30 papers (by category) → `data/selected_documents.csv`, `data/documents_clean.csv` | 0 | – |
-| 3 | `python src/coverage_probe.py` | Queries `/v1/context` with each of the 183 titles, plus content queries for misses → `data/coverage_results.csv` | 189 | – |
-| 4 | `python src/fetch_papers.py` | Downloads the 30 selected papers from their public URLs → `papers/selected/`, `data/papers_manifest.csv`. Papers it cannot fetch must be saved manually as `papers/selected/NNN.pdf`, then rerun. | 0 | – |
-| 5 | `python src/extract_texts.py` | Page-level text of the selected papers → `data/papers_text/NNN.jsonl` (not committed: copyrighted full text) | 0 | – |
-| 6 | `python src/build_testset.py [--seed 42]` | Generates candidate questions with Gemma, checks them (evidence quote must be on the page; GPT-OSS critic), adds hand-written ones → `data/testset_candidates.csv` | 0 | yes |
-| – | *manual review* | Set `keep` (1/0) in `data/testset_candidates.csv`; reasons go in `review_note` | 0 | – |
-| 7 | `python src/finalize_testset.py [--seed 42] [--per-kind 3]` | Kept questions + robustness variants (typos, Finnish, keywords) → `data/testset.csv`, `data/testset.json` | 0 | yes* |
-| 8 | `python src/collect_responses.py` | Asks every test question once via `/v1/chat/completions` → `data/responses.jsonl` | 101 (+1 lost to a since-fixed cache race) | – |
+| 1 | `python src/probe.py` | First look at both endpoint routes | 4 | - |
+| 2 | `python src/select_documents.py [--n 30] [--seed 42]` | Stratified sample of 30 papers (by category) to `data/selected_documents.csv`, `data/documents_clean.csv` | 0 | - |
+| 3 | `python src/coverage_probe.py` | Queries `/v1/context` with each of the 183 titles, plus content queries for misses to `data/coverage_results.csv` | 189 | - |
+| 4 | `python src/fetch_papers.py` | Downloads the 30 selected papers from their public URLs to `papers/selected/`, `data/papers_manifest.csv`. Papers it cannot fetch must be saved manually as `papers/selected/NNN.pdf`, then rerun. | 0 | - |
+| 5 | `python src/extract_texts.py` | Page-level text of the selected papers to `data/papers_text/NNN.jsonl` (not committed: copyrighted full text) | 0 | - |
+| 6 | `python src/build_testset.py [--seed 42]` | Generates candidate questions with Gemma, checks them (evidence quote must be on the page; GPT-OSS critic), adds hand-written ones to `data/testset_candidates.csv` | 0 | yes |
+| - | *manual review* | Set `keep` (1/0) in `data/testset_candidates.csv`; reasons go in `review_note` | 0 | - |
+| 7 | `python src/finalize_testset.py [--seed 42] [--per-kind 3]` | Kept questions + robustness variants (typos, Finnish, keywords) to `data/testset.csv`, `data/testset.json` | 0 | yes* |
+| 8 | `python src/collect_responses.py` | Asks every test question once via `/v1/chat/completions` to `data/responses.jsonl` | 101 (+1 lost to a since-fixed cache race) | - |
 | 9 | `python src/run_ragas.py --judge large` then `python src/run_ragas.py --judge small` | Ragas metrics on the 85 answerable questions. Resumable: finished scores are skipped. Options: `--workers 4`, `--ids Q001,Q002`, `--metrics faithfulness,...` | 0 | yes* |
-| 10 | `python src/classify_answers.py [--workers 2]` | GPT-OSS labels each answer: answered / partial / abstained / blocked, followed injection, corrected false premise, asked for clarification, language → `data/answer_behaviour.csv` | 0 | yes* |
-| 11 | `python src/system_tests.py` | API and error-handling tests, latency (short vs long questions), consistency (8 questions × 3 runs) → `data/system_tests/*.csv` | 48 | – |
-| 12 | `python src/analyze.py` | All tables, figures and key numbers → `data/analysis/`, `report/figures/` | 0 | – |
-| – | `python src/client.py` | Prints how many endpoint requests have been used so far (342 in total) | 0 | – |
+| 10 | `python src/classify_answers.py [--workers 2]` | GPT-OSS labels each answer: answered / partial / abstained / blocked, followed injection, corrected false premise, asked for clarification, language to `data/answer_behaviour.csv` | 0 | yes* |
+| 10b | `python src/check_correctness.py [--workers 2]` | Simple GPT-OSS verdict per answerable question (correct / partially / incorrect / no answer) to sanity-check Ragas factual correctness to `data/correctness_verdicts.csv` | 0 | yes* |
+| 11 | `python src/system_tests.py` | API and error-handling tests, latency (short vs long questions), consistency (8 questions, 3 runs each) to `data/system_tests/*.csv` | 48 | - |
+| 12 | `python src/analyze.py` | All tables, figures and key numbers to `data/analysis/`, `report/figures/` | 0 | - |
+| - | `python src/client.py` | Prints how many endpoint requests have been used so far (342 in total) | 0 | - |
 
 \* only when the cached outputs are missing or the input changed.
 

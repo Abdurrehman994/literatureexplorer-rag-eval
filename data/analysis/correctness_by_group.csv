@@ -1,0 +1,8 @@
+group,correct,incorrect,no_answer,partially_correct,All
+Conceptual,6,1,0,2,9
+Cross-paper,1,0,3,1,5
+False premise,0,2,2,0,4
+Multi-hop,5,2,0,1,8
+Robustness,3,2,4,0,9
+Single-hop,30,6,12,2,50
+All,45,13,21,6,85
